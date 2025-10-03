@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabletop Soundboard</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0a0f1a; /* dark blue/black */
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        height: 100vh; /* full height */
+        overflow: hidden; /* prevent page scroll */
+      }
+
+      header {
+        padding: 15px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #00bfff;
+        flex-shrink: 0;
+        text-align: center;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        justify-content: center;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+        flex-shrink: 0;
+      }
+
+      .tabs button {
+        background: #1c2533;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        flex: 0 0 auto; /* prevents shrinking */
+      }
+
+      .tabs button.active {
+        background: #00bfff;
+        color: black;
+      }
+
+      /* NEW: scrollable container */
+      .content {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 20px;
+      }
+
+      .board {
+        display: none;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        width: 80%;
+        max-width: 900px;
+        margin: 0 auto;
+        min-height: 200px; /* prevent shrinking issue */
+      }
+
+      .board.active {
+        display: grid;
+      }
+
+      .sound-btn {
+        background: #141a24;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        cursor: pointer;
+        border: 1px solid #00bfff;
+        transition: background 0.2s;
+      }
+
+      .sound-btn:hover {
+        background: #1e2a3d;
+      }
+
+      .sound-btn h3 {
+        margin: 0;
+        font-size: 16px;
+        color: #00bfff; /* highlight */
+      }
+
+      .sound-btn h4 {
+        margin: 5px 0 0;
+        font-size: 14px;
+        color: #ccc;
+        font-weight: normal;
+      }
+
+      .stop-btn {
+        color: #ff4d4d; /* 🔴 red text */
+        font-weight: bold;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          font-size: 18px;
+        }
+        .board {
+          grid-template-columns: 1fr; /* stack vertically */
+        }
+        .sound-btn {
+          padding: 15px;
+          font-size: 14px;
+        }
+        .sound-btn h3 {
+          font-size: 14px;
+        }
+        .sound-btn h4 {
+          font-size: 12px;
+        }
+        .tabs button {
+          padding: 8px 12px;
+          font-size: 14px;
+        }
+        @media (max-width: 370px) {
+          .tabs button {
+            font-size: 3.5vw;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>🎵 Balangay of the Forgotten Soundboard</header>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-board="intro">Introduction</button>
+      <button class="tab-btn" data-board="bosses">Bosses</button>
+      <button class="tab-btn" data-board="themes">Other Themes</button>
+      <button class="tab-btn" data-board="maps">Maps</button>
+      <button class="tab-btn" data-board="voiceover">Voiceover</button>
+    </div>
+
+    <!-- NEW: Wrap boards in scrollable content -->
+    <div class="content">
+      <!-- Boards -->
+      <div id="intro" class="board active">
+        <div class="sound-btn" onclick="playSound('sound1')">
+          <h3>Introduction to the Story</h3>
+          <h4>Introduction</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound2')">
+          <h3>Character Selection & Preset Selection</h3>
+          <h4>Forest of the Ancient</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound3')">
+          <h3>Cards, Dice Introduction, & The Game Loop</h3>
+          <h4>Reach for the Stars</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound4')">
+          <h3>Transition to Gameplay</h3>
+          <h4>Legend of the Sword</h4>
+        </div>
+        <div class="sound-btn stop-btn" onclick="stopAll()">Stop Sound</div>
+      </div>
+
+      <div id="bosses" class="board">
+        <div class="sound-btn" onclick="playSound('sound5')">
+          <h3>Bathala</h3>
+          <h4>Title</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound6')">
+          <h3>Kapre</h3>
+          <h4>Title</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound7')">
+          <h3>Mayari</h3>
+          <h4>Title</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound8')">
+          <h3>Manananggal</h3>
+          <h4>Title</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound9')">
+          <h3>Apolaki</h3>
+          <h4>Title</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound10')">
+          <h3>Tiyanak Swarms</h3>
+          <h4>Title</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound11')">
+          <h3>Bakunawa</h3>
+          <h4>Title</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound12')">
+          <h3>Minokawa</h3>
+          <h4>Title</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound13')">
+          <h3>Sirena</h3>
+          <h4>Title</h4>
+        </div>
+        <div class="sound-btn stop-btn" onclick="stopAll()">Stop Sound</div>
+      </div>
+
+      <div id="themes" class="board">
+        <div class="sound-btn" onclick="playSound('sound14')">
+          <h3>Returning to Balangay</h3>
+          <h4>The Pirate Council</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound15')">
+          <h3>Victory Music</h3>
+          <h4>Treasure Hunt</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound16')">
+          <h3>Defeat Music</h3>
+          <h4>Lord of Fire</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound17')">
+          <h3>Completion of the Whole Memory Fragment</h3>
+          <h4>Tales from the Depth</h4>
+        </div>
+        <div class="sound-btn stop-btn" onclick="stopAll()">Stop Sound</div>
+      </div>
+
+      <div id="maps" class="board">
+        <div class="sound-btn" onclick="playSound('sound18')">
+          <h3>Kaluwalhatian</h3>
+          <h4>Elden Ring Main Theme</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound19')">
+          <h3>Bundok Pulag</h3>
+          <h4>Caligo, Miasma of Night</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound20')">
+          <h3>Daragang Magayon</h3>
+          <h4>Nazghul Theme</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound21')">
+          <h3>Dagat ng Kabisayaan</h3>
+          <h4>Libra, Creature of Night</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound22')">
+          <h3>Special</h3>
+          <h4>Soul of Cinder</h4>
+        </div>
+        <div class="sound-btn stop-btn" onclick="stopAll()">Stop Sound</div>
+      </div>
+
+      <div id="voiceover" class="board">
+        <div class="sound-btn" onclick="playSound('sound23')">
+          <h3>Sa Balangay...</h3>
+          <h4>San Andres</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound31')">
+          <h3>Sa Balangay...</h3>
+          <h4>Cacho</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound24')">
+          <h3>Brief History</h3>
+          <h4>Cacho</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound25')">
+          <h3>Pagtawag sa Manlalaro</h3>
+          <h4>Cacho</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound26')">
+          <h3>Paglalahad ng Apat na Diyos</h3>
+          <h4>Cacho</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound27')">
+          <h3>Paglipat sa Manlalakbay</h3>
+          <h4>Cacho</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound28')">
+          <h3>Instruksiyon sa Cards</h3>
+          <h4>Cacho</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound29')">
+          <h3>Instruksiyon sa Dice</h3>
+          <h4>Cacho</h4>
+        </div>
+        <div class="sound-btn" onclick="playSound('sound30')">
+          <h3>Transition to Gameplay</h3>
+          <h4>Cacho</h4>
+        </div>
+        <div class="sound-btn stop-btn" onclick="stopAll()">Stop Sound</div>
+      </div>
+    </div>
+
+    <audio id="sound1" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758605853/INTRODUCTION_zxyt1o.mp3"></audio>
+    <audio id="sound2" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758605838/Forest_of_the_ancient_w3wopy.mp3"></audio>
+    <audio id="sound3" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758586613/reach_for_the_star_htd3vw.mp3"></audio>
+    <audio id="sound4" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758605850/Legend_of_the_swords_a5xghw.mp3"></audio>
+    <audio id="sound5" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758606479/BATHALA_mwyhql.mp4"></audio>
+    <audio id="sound6" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758606482/KAPRE_gw0kt7.mp4"></audio>
+    <audio id="sound7" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758606501/MAYARI_s3egva.mp4"></audio>
+    <audio id="sound8" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758606486/MANANANGGAL_sivgfl.mp4"></audio>
+    <audio id="sound9" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758606422/APOLAKI_lmev5a.mp4"></audio>
+    <audio id="sound10" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758606512/TIYANAK_ttpayo.mp4"></audio>
+    <audio id="sound11" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758606476/BAKUNAWA_gmjgwt.mp4"></audio>
+    <audio id="sound12" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758606505/MINOKAWA_xn2abh.mp4"></audio>
+    <audio id="sound13" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758606509/SIRENA_vbh7ts.mp3"></audio>
+    <audio id="sound14" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758607190/the_pirate_council_ty5h4u.mp3"></audio>
+    <audio id="sound15" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758607194/treasure_hunt_cjpyw2.mp3"></audio>
+    <audio id="sound16" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758607188/lord_of_fire_atn4bp.mp3"></audio>
+    <audio id="sound17" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758607199/tales_from_the_depth_ym9yax.mp3"></audio>
+    <audio class="loop" id="sound18" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758588428/Elden_Ring_Main_Theme_The_Final_Battle_EPIC_VERSION_mdnhqx.mp3"></audio>
+    <audio class="loop "id="sound19" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758588798/Caligo_Miasma_Of_Night_-_Elden_Ring_Nightreign_OST_Official_Soundtrack_Original_Score_sa9and.mp3"></audio>
+    <audio class="loop "id="sound20" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758588811/Nazgul_Theme_x_Sauron_Theme_EPIC_VERSION_The_Lord_of_the_Rings_Soundtrack_iipzmd.mp3"></audio>
+    <audio class="loop" id="sound21" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758588804/Libra_Creature_Of_Night_-_Elden_Ring_Nightreign_OST_Official_Soundtrack_Original_Score_wg0vem.mp3"></audio>
+    <audio class="loop "id="sound22" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758588798/Soul_of_Cinder_pl1vbn.mp3"></audio>
+    <audio id="sound23" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1758603341/Balangay...Script_z5ka8u.mp3"></audio>
+    <audio id="sound24" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1759478159/Brief_History_kitrp7.mp3"></audio>
+    <audio id="sound25" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1759478159/Pagtawag_sa_manlalaro_mtkin9.mp3"></audio>
+    <audio id="sound26" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1759478160/Paglalahad_ng_apat_na_diyos_ttlwl3.mp3"></audio>
+    <audio id="sound27" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1759478160/Paglipat_sa_panlalakbay_wqo5hj.mp3"></audio>
+    <audio id="sound28" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1759478157/Intrudksyon_sa_cards_b8kw9w.mp3"></audio>
+    <audio id="sound29" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1759478158/dice_aweysq.mp3"></audio>
+    <audio id="sound30" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1759478159/Transition_to_gameplay_gubjxj.mp3"></audio>
+    <audio id="sound31" src="https://res.cloudinary.com/dteugmbt9/video/upload/v1759478159/Prerp_rctb82.mp3"></audio>
+
+    <script>
+  // Switch tabs
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document
+        .querySelectorAll(".tab-btn")
+        .forEach((b) => b.classList.remove("active"));
+      document
+        .querySelectorAll(".board")
+        .forEach((b) => b.classList.remove("active"));
+
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.board).classList.add("active");
+    });
+  });
+
+  function playSound(id) {
+    document.querySelectorAll("audio").forEach((a) => {
+      a.pause();
+      a.currentTime = 0;
+      a.loop = false; 
+    });
+
+    let track = document.getElementById(id);
+
+    if (track.classList.contains("loop")) {
+      track.loop = true; 
+    }
+
+    track.play();
+  }
+
+  function stopAll() {
+    document.querySelectorAll("audio").forEach((a) => {
+      a.pause();
+      a.currentTime = 0;
+      a.loop = false;
+    });
+  }
+</script>
+  </body>
+</html>
